@@ -5,21 +5,19 @@ import { VantResolver, ElementPlusResolver } from 'unplugin-vue-components/resol
 import AutoImport from 'unplugin-auto-import/vite'
 import { resolve } from 'path'
 
+import { cloudflare } from "@cloudflare/vite-plugin";
+
 export default defineConfig({
-  plugins: [
-    vue(),
-    AutoImport({
-      resolvers: [ElementPlusResolver()],
-    }),
-    Components({
-      resolvers: [
-        // H5 端自动导入 Vant 组件
-        VantResolver(),
-        // 后台自动导入 Element Plus 组件
-        ElementPlusResolver(),
-      ],
-    }),
-  ],
+  plugins: [vue(), AutoImport({
+    resolvers: [ElementPlusResolver()],
+  }), Components({
+    resolvers: [
+      // H5 端自动导入 Vant 组件
+      VantResolver(),
+      // 后台自动导入 Element Plus 组件
+      ElementPlusResolver(),
+    ],
+  }), cloudflare()],
   resolve: {
     alias: {
       '@': resolve(__dirname, 'src'),
